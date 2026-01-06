@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>VnDexl HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:100%;height:100%;background:#0a0a0a;color:#fff;font-family:'Press Start 2P',monospace;overflow:hidden}
+#_0x5b{position:fixed;inset:0;pointer-events:none;z-index:0}
+#_0x9c{position:fixed;top:83%;left:50%;transform:translate(-50%,-50%);font-size:120px;color:#fff;opacity:.05;pointer-events:none;z-index:0}
+._0x1a{position:relative;display:flex;align-items:center;justify-content:center;height:100%;z-index:1}
+._0x2b{width:360px;background:#121212;padding:28px;border-radius:14px;text-align:center}
+button{width:100%;padding:14px;border:none;border-radius:8px;background:#FF3B3B;color:#fff;font-size:16px;cursor:pointer;margin-top:10px}
+button:disabled{opacity:.5;cursor:not-allowed}
+._0x3c{margin-top:14px;font-size:13px;opacity:.7}
+</style></head>
+<body>
+<canvas id="_0x5b"></canvas>
+<div id="_0x9c">Dexl Script</div>
+<div class="_0x1a"><div class="_0x2b">
+<h2>VnDexl HUB</h2>
+<button id="_0xa1">Authentication</button>
+<button id="_0xa2" disabled>Confirm</button>
+<button id="_0xa3" disabled>Copy Script</button>
+<div class="_0x3c" id="_0xa4">Ready</div>
+</div></div>
+
+<script>
+(function(){
+const _0x4f=['getElementById','disabled','textContent','Copied ✔','writeText',
+'clipboard','Ready','Authentication','Confirm','Copy Script'];
+const _0x2a=i=>_0x4f[i];
+
+const a=document[_0x2a(0)]('_0xa1'),
+      b=document[_0x2a(0)]('_0xa2'),
+      c=document[_0x2a(0)]('_0xa3'),
+      d=document[_0x2a(0)]('_0xa4'),
+      e='こいんかわいい';
+
+a.onclick=()=>{
+  a[_0x2a(1)]=true;
+  b[_0x2a(1)]=false;
+  d[_0x2a(2)]=_0x2a(8);
+};
+b.onclick=()=>{
+  b[_0x2a(1)]=true;
+  c[_0x2a(1)]=false;
+  d[_0x2a(2)]=_0x2a(9);
+};
+c.onclick=async()=>{
+  await navigator[_0x2a(5)][_0x2a(4)](e);
+  d[_0x2a(2)]=_0x2a(3);
+};
+
+/* snow */
+const s=document.getElementById('_0x5b'),x=s.getContext('2d');
+let f=[],N=260,W=1.4;
+const r=()=>{s.width=innerWidth;s.height=innerHeight};
+addEventListener('resize',r);r();
+for(let i=0;i<N;i++)f.push({x:Math.random()*s.width,y:Math.random()*s.height,
+r:Math.random()*3+1,vy:Math.random()*1.5+.5,vx:(Math.random()-.5)*W});
+(function g(){
+x.clearRect(0,0,s.width,s.height);x.fillStyle='#fff';x.beginPath();
+for(let o of f){x.moveTo(o.x,o.y);x.arc(o.x,o.y,o.r,0,Math.PI*2)}
+x.fill();
+for(let o of f){
+o.y+=o.vy;o.x+=o.vx;
+o.y>s.height&&(o.y=-o.r,o.x=Math.random()*s.width);
+o.x>s.width&&(o.x=0);o.x<0&&(o.x=s.width)
+}
+requestAnimationFrame(g)
+})();
+})();
+</script>
+</body></html>
